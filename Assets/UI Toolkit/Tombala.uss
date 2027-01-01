@@ -1,0 +1,395 @@
+/* Tombala. Ölçüler 1920x1080 içindir, PanelSettings ekrana göre büyütüp küçültür.
+   Ekrandaki her şey masada duran bir kağıt ya da taştır. Çizimler Art klasöründe; her çizimin etrafında gölge için
+   24 birimlik boşluk vardır, .art sınıfı bu yüzden kutusundan 24 taşar. */
+
+/* ================= ZEMİN ve ORTAK ================= */
+.screen { flex-grow: 1; align-items: center; justify-content: center; background-color: #1d4b46; background-image: url("Art/table.png"); -unity-background-scale-mode: scale-and-crop; }
+.stage { width: 1920px; height: 1080px; flex-shrink: 0; }
+.fill { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
+.screen Label { margin: 0; padding: 0; color: #2b2320; white-space: nowrap; -unity-font-definition: url("Fonts/Mali-SemiBold.ttf"); }
+.art { position: absolute; left: -24px; top: -24px; right: -24px; bottom: -24px; -unity-background-scale-mode: stretch-to-fill; }
+.strip-shadow { position: absolute; left: 7px; top: 10px; right: -6px; bottom: -8px; border-radius: 5px; background-color: rgba(16, 6, 6, 0.38); }
+/* Unity'nin varsayılan gri buton görünümünü her durumda kapatır */
+.screen .unity-button, .screen .unity-button:hover, .screen .unity-button:active, .screen .unity-button:hover:active, .screen .unity-button:focus { border-width: 0; background-color: rgba(0, 0, 0, 0); background-image: none; }
+/* Üstüne gelinen tuşun kendisi yerinden oynamaz, sadece içindeki görsel oynar. Tuş oynarsa imlecin altından kaçıp geri gelir, hem titrer hem sesi tekrar tekrar çalar. */
+.menu-ticket > .art, .sign > .art, .note > .art, .note > .note__text, .power-card > .art, .stone--choice > .art, .stone--choice > .stone__number { transition-property: translate, scale, rotate; transition-duration: 0.14s; transition-timing-function: ease-out-back; }
+.menu-ticket, .note, .sign, .power-card, .rival-button, .rival, .cell, .stone--choice { margin: 0; padding: 0; flex-shrink: 0; transition-property: translate, scale, rotate, opacity; transition-duration: 0.14s; transition-timing-function: ease-out-back; }
+.note:active > .art, .note:active > .note__text, .sign:active > .art, .menu-ticket:active > .art { scale: 0.96 0.96; }
+.screen .unity-button:disabled { opacity: 0.45; }
+
+/* ================= ÇİZİMLER ================= */
+.art-cover { background-image: url("Art/cover.png"); }
+.art-menu-create { background-image: url("Art/menu_create.png"); }
+.art-menu-code { background-image: url("Art/menu_code.png"); }
+.art-menu-bots { background-image: url("Art/menu_bots.png"); }
+.art-menu-quit { background-image: url("Art/menu_quit.png"); }
+.art-notebook-settings { background-image: url("Art/notebook_settings.png"); }
+.art-notebook-lobby { background-image: url("Art/notebook_lobby.png"); }
+.art-note-round { background-image: url("Art/note_round.png"); }
+.art-avatar { background-image: url("Art/avatar.png"); }
+.art-note-riddle { background-image: url("Art/note_riddle.png"); }
+.art-note-hint { background-image: url("Art/note_hint.png"); }
+.art-notebook-result { background-image: url("Art/notebook_result.png"); }
+.art-stone { background-image: url("Art/stone.png"); }
+.art-stone-small { background-image: url("Art/stone_small.png"); }
+.art-ticket-plain { background-image: url("Art/ticket_plain.png"); }
+.art-rule-0 { background-image: url("Art/rule_0.png"); }
+.art-rule-1 { background-image: url("Art/rule_1.png"); }
+.art-rule-2 { background-image: url("Art/rule_2.png"); }
+.art-rule-3 { background-image: url("Art/rule_3.png"); }
+.art-rule-4 { background-image: url("Art/rule_4.png"); }
+.art-rule-5 { background-image: url("Art/rule_5.png"); }
+.art-note-clock { background-image: url("Art/note_clock.png"); }
+.art-bag { background-image: url("Art/bag.png"); }
+.art-note-event { background-image: url("Art/note_event.png"); }
+.art-note-red { background-image: url("Art/note_red.png"); }
+.art-note-button { background-image: url("Art/note_button.png"); }
+.art-note-step { background-image: url("Art/note_step.png"); }
+.art-note-friend { background-image: url("Art/note_friend.png"); }
+.art-note-wide { background-image: url("Art/note_wide.png"); }
+.art-note-start { background-image: url("Art/note_start.png"); }
+.art-sign-cinko { background-image: url("Art/sign_cinko.png"); }
+.art-sign-tombala { background-image: url("Art/sign_tombala.png"); }
+.art-banner-good { background-image: url("Art/banner_good.png"); }
+.art-banner-bad { background-image: url("Art/banner_bad.png"); }
+.art-banner-attack { background-image: url("Art/banner_attack.png"); }
+.art-cat-sleeping { background-image: url("Art/cat_sleeping.png"); }
+.art-cat-angry { background-image: url("Art/cat_angry.png"); }
+.art-tea { background-image: url("Art/tea.png"); }
+.art-tea-spill { background-image: url("Art/tea_spill.png"); }
+.art-rival-0 { background-image: url("Art/rival_0.png"); }
+.art-rival-1 { background-image: url("Art/rival_1.png"); }
+.art-rival-2 { background-image: url("Art/rival_2.png"); }
+.art-rival-3 { background-image: url("Art/rival_3.png"); }
+.art-rival-4 { background-image: url("Art/rival_4.png"); }
+.art-rival-5 { background-image: url("Art/rival_5.png"); }
+.art-rival-6 { background-image: url("Art/rival_6.png"); }
+.art-rival-7 { background-image: url("Art/rival_7.png"); }
+.art-seat-0 { background-image: url("Art/seat_0.png"); }
+.art-seat-1 { background-image: url("Art/seat_1.png"); }
+.art-seat-2 { background-image: url("Art/seat_2.png"); }
+.art-seat-3 { background-image: url("Art/seat_3.png"); }
+.art-seat-4 { background-image: url("Art/seat_4.png"); }
+.art-seat-5 { background-image: url("Art/seat_5.png"); }
+.art-seat-6 { background-image: url("Art/seat_6.png"); }
+.art-seat-7 { background-image: url("Art/seat_7.png"); }
+.art-stone { left: -14px; top: -14px; right: -14px; bottom: -14px; }
+.art-stone-small { left: -10px; top: -10px; right: -10px; bottom: -10px; }
+
+/* ================= KAĞIT NOTLAR (butonlar) ================= */
+.note { align-items: center; justify-content: center; }
+.note:hover > .art, .note:hover > .note__text { scale: 1.04 1.04; rotate: 1.2deg; }
+.note > .note__text { font-size: 32px; -unity-text-align: middle-center; }
+.note--step { width: 76px; height: 64px; }
+.note--step > .note__text { font-size: 40px; -unity-font-definition: url("Fonts/Grandstander-Black.ttf"); }
+.note--lobby { width: 560px; height: 82px; margin-bottom: 18px; }
+.note--start { width: 560px; height: 128px; margin-bottom: 18px; }
+.note--start > .note__text { font-size: 58px; color: #fff6e2; -unity-font-definition: url("Fonts/Grandstander-Black.ttf"); }
+.note--ready > .note__text { font-size: 46px; color: #2b2320; }
+.note--small { width: 236px; height: 78px; }
+
+/* ================= ANA MENÜ ================= */
+.cover { position: absolute; left: 150px; top: 92px; width: 660px; height: 850px; rotate: -4deg; }
+.menu-ticket { width: 760px; height: 196px; }
+.menu-ticket--create { position: absolute; left: 1016px; top: 104px; rotate: -4.2deg; }
+.menu-strip { position: absolute; left: 1000px; top: 372px; width: 760px; rotate: 1deg; }
+.menu-ticket:hover > .art { translate: 16px 0; }
+.menu-ticket--torn { translate: 120px -34px; rotate: 7deg; opacity: 0; transition-duration: 0.32s; transition-timing-function: ease-in; }
+.fill > .menu__status { position: absolute; left: 1010px; top: 36px; font-size: 27px; color: #f3e3bd; }
+.note--friend { position: absolute; top: 978px; width: 590px; height: 84px; }
+.note--friend0 { left: 1310px; } .note--friend1 { left: 690px; } .note--friend2 { left: 70px; }
+.menu__test { position: absolute; left: 14px; top: 12px; flex-direction: row; }
+.note--test { width: 224px; height: 52px; margin-right: 10px; }
+.note--test > .note__text { font-size: 19px; }
+
+/* ================= MASA (LOBİ) ================= */
+.seats { position: absolute; left: 56px; top: 56px; width: 1094px; flex-direction: row; flex-wrap: wrap; }
+.seat { width: 540px; height: 214px; flex-shrink: 0; transition-property: translate, rotate; transition-duration: 0.35s; transition-timing-function: ease-out-back; }
+.seat--left { margin-right: 14px; }
+.seat--ready.seat--left { rotate: -2.6deg; translate: -14px 6px; }
+.seat--ready.seat--right { rotate: 2.4deg; translate: 16px 5px; }
+.seat__avatar { position: absolute; left: 62px; top: 50px; width: 112px; height: 112px; border-width: 4px; border-color: #2b2320; border-radius: 6px; background-color: #e9dcb8; -unity-background-scale-mode: scale-and-crop; }
+.seat > .seat__name { position: absolute; left: 196px; top: 86px; right: 30px; font-size: 37px; overflow: hidden; text-overflow: ellipsis; -unity-font-definition: url("Fonts/Grandstander-Black.ttf"); }
+.seat > .seat__note { position: absolute; left: 196px; top: 134px; right: 30px; font-size: 25px; overflow: hidden; text-overflow: ellipsis; }
+.seat--empty > .seat__art { background-image: url("Art/seat_empty.png"); }
+.seat--empty > .seat__avatar { display: none; }
+.seat--empty > .seat__name { left: 0; right: 0; top: 84px; font-size: 32px; color: #a89c80; -unity-text-align: middle-center; -unity-font-definition: url("Fonts/Mali-SemiBold.ttf"); }
+.lobby__side { position: absolute; left: 1256px; top: 56px; width: 560px; }
+.settings { width: 560px; height: 300px; padding-top: 36px; margin-bottom: 30px; rotate: 1deg; }
+.settings--lobby { height: 376px; }
+.setting { height: 76px; margin: 0 26px 0 44px; flex-direction: row; align-items: center; flex-shrink: 0; }
+.setting > .setting__title { flex-grow: 1; font-size: 32px; }
+.setting > .setting__value { width: 136px; font-size: 32px; -unity-text-align: middle-center; }
+.lobby--guest .note--step { display: none; }
+.lobby__side > .lobby__waiting { min-height: 78px; margin-bottom: 14px; font-size: 29px; color: #f3e3bd; white-space: normal; -unity-text-align: middle-center; }
+
+/* ================= RAKİPLER (sol): küçük tombala kartları ================= */
+.rivals { position: absolute; left: 96px; top: 18px; width: 336px; transform-origin: left top; scale: 0.92 0.92; }
+.rival__avatar { position: absolute; left: -86px; top: 36px; width: 74px; height: 74px; align-items: center; justify-content: center; }
+.rival__avatar-image { width: 62px; height: 62px; -unity-background-scale-mode: scale-and-crop; }
+.rival__avatar > .rival__avatar-initial { position: absolute; left: 0; right: 0; top: 0; bottom: 0; padding-top: 5px; font-size: 38px; color: #6b5d48; -unity-text-align: middle-center; -unity-font-definition: url("Fonts/Grandstander-Black.ttf"); }
+.rival-button { width: 336px; height: 146px; margin-bottom: 18px; }
+.rival { width: 336px; height: 146px; }
+.rival--tilt0 { rotate: -0.8deg; }
+.rival--tilt1 { rotate: 0.6deg; }
+.rival--tilt2 { rotate: -0.2deg; }
+.rival > .rival__name { position: absolute; left: 14px; top: 9px; width: 210px; font-size: 21px; color: #fdf6e4; -unity-text-align: upper-left; overflow: hidden; text-overflow: ellipsis; -unity-font-definition: url("Fonts/Grandstander-ExtraBold.ttf"); }
+.rival > .icons { position: absolute; right: 10px; top: 5px; }
+.mini-grid { position: absolute; left: 12px; top: 38px; width: 312px; height: 99px; flex-direction: row; flex-wrap: wrap; }
+.mini-grid > .mini { width: 34.6px; height: 33px; padding-top: 3px; font-size: 19px; -unity-text-align: middle-center; -unity-font-definition: url("Fonts/Grandstander-ExtraBold.ttf"); }
+.mini-grid > .mini--empty { background-color: rgba(43, 35, 32, 0.1); }
+.mini-grid > .mini--marked { font-size: 15px; color: #a5281f; background-image: url("Art/stone_mini.png"); -unity-background-scale-mode: scale-to-fit; }
+.rival-button:hover > .rival { translate: 12px 0; }
+/* Tebrikleşme: basılmayı bekleyen kartlar sırayla zıplar, basılınca kalbi dolar */
+.rival__greet { position: absolute; right: 12px; top: 46px; width: 78px; height: 72px; background-image: url("Art/heart.png"); -unity-background-scale-mode: scale-to-fit; opacity: 0; scale: 0.3 0.3; transition-property: opacity, scale; transition-duration: 0.12s, 0.3s; transition-timing-function: linear, ease-out-back; }
+.rival--greeted > .rival__greet { opacity: 1; scale: 1 1; }
+.rivals--bounce > .rival-button > .rival--to-greet { translate: 16px 0; }
+.rival-button:hover > .rival--to-greet { translate: 26px 0; }
+.rival--greeted { opacity: 0.7; }
+.rival--target { translate: 14px 0; }
+.rival-button:hover > .rival--target { translate: 30px 0; rotate: -2deg; }
+.rival--untargetable { opacity: 0.45; }
+
+/* Durum simgeleri: sis, kalkan, 1. ve 2. çinko. Sadece geçerli olanlar görünür */
+.icons { flex-direction: row; align-items: center; }
+.icon { width: 32px; height: 32px; margin-left: 3px; display: none; -unity-background-scale-mode: scale-to-fit; }
+.icon--on { display: flex; }
+.icon--fog { background-image: url("Art/icon_fog.png"); }
+.icon--shield { background-image: url("Art/icon_shield.png"); }
+.icon--cinko1 { background-image: url("Art/icon_cinko1.png"); }
+.icon--cinko2 { background-image: url("Art/icon_cinko2.png"); }
+
+/* ================= OYUN SAATİ (en üst) ================= */
+.clock--round { left: 838px; rotate: -1.5deg; }
+.clock--time { left: 966px; rotate: 1deg; }
+.clock { position: absolute; top: -6px; width: 116px; height: 60px; align-items: center; justify-content: center; }
+.clock > .clock__text { font-size: 30px; padding-top: 4px; -unity-font-definition: url("Fonts/Grandstander-Black.ttf"); }
+
+/* ================= BEZ ÇANTA ve ÇEKİLEN TAŞ ================= */
+.bag { position: absolute; left: 410px; top: 50px; width: 300px; height: 284px; transition-property: scale, rotate; transition-duration: 0.3s; transition-timing-function: ease-out-elastic; }
+.bag--stirred { scale: 1.06 0.94; rotate: -4deg; transition-duration: 0.08s; }
+.stone { position: absolute; width: 200px; height: 206px; align-items: center; justify-content: center; }
+.stone > .stone__number { margin-bottom: 4px; padding-top: 10px; font-size: 92px; color: #a5281f; -unity-text-align: middle-center; -unity-font-definition: url("Fonts/Grandstander-ExtraBold.ttf"); }
+/* Taşın yerini ve büyüklüğünü DrawnStonesView yazar: en yenisi büyük ve solda, eskiler sağa kayar */
+.stone--drawn { left: 750px; top: 78px; width: 230px; height: 237px; rotate: -6deg; transition-property: translate, scale, rotate, opacity; transition-duration: 0.7s, 0.7s, 0.7s, 0.15s; transition-timing-function: ease-in-out-cubic, ease-in-out-cubic, ease-out, linear; }
+.stone--drawn > .stone__number { font-size: 112px; }
+.stone--drawn > .art-stone { transition-property: scale, -unity-background-image-tint-color; transition-duration: 0.15s, 0.5s; }
+.stone--drawn:hover > .art-stone { scale: 1.06 1.06; }
+.stone--old > .art-stone { -unity-background-image-tint-color: rgb(158, 150, 142); }
+.stone--old > .stone__number { color: #6b1b15; }
+.stone--in-bag { rotate: -120deg; opacity: 0; }
+.stone--taken { rotate: 40deg; opacity: 0; transition-duration: 0.3s; }
+.riddle { position: absolute; left: 790px; top: 264px; width: 150px; height: 70px; align-items: center; justify-content: center; transition-property: translate, scale, opacity; transition-duration: 0.7s, 0.7s, 0.2s; transition-timing-function: ease-in-out-cubic, ease-in-out-cubic, linear; }
+.riddle--hidden { opacity: 0; }
+.riddle > .riddle__text { width: 138px; font-size: 21px; white-space: normal; -unity-text-align: middle-center; }
+.event-note { position: absolute; left: 1040px; top: 34px; width: 400px; height: 104px; rotate: 1.5deg; align-items: center; justify-content: center; transition-property: scale, opacity; transition-duration: 0.25s; transition-timing-function: ease-out-back; }
+.event-note--hidden { opacity: 0; scale: 0.4 0.4; }
+.event-note > .event-note__text { font-size: 34px; padding-top: 4px; -unity-font-definition: url("Fonts/Grandstander-Black.ttf"); }
+
+/* ================= SENİN KARTIN ================= */
+.ticket { position: absolute; left: 420px; top: 440px; width: 1160px; height: 492px; rotate: -0.5deg; transition-property: translate, rotate; transition-duration: 0.35s; transition-timing-function: ease-out-elastic; }
+.ticket--away { translate: 0 900px; rotate: 9deg; transition-duration: 0s; }
+.ticket--shake { translate: 18px 0; rotate: 1.4deg; transition-duration: 0.04s; }
+.ticket__grid { position: absolute; left: 49px; top: 73px; width: 1062px; height: 370px; flex-direction: row; flex-wrap: wrap; }
+.ticket__status { position: absolute; right: 54px; top: 25px; height: 44px; flex-direction: row; align-items: center; }
+.ticket__status .icon { width: 42px; height: 42px; margin-left: 4px; }
+.ticket__status > .ticket__score { margin-left: 14px; padding-top: 4px; font-size: 28px; color: #fdf6e4; -unity-font-definition: url("Fonts/Grandstander-Black.ttf"); }
+/* Karta gelince ne yaptığı, oynanırken kimin ya da neyin seçileceği */
+.ticket > .ticket__tip { position: absolute; left: 56px; top: 31px; font-size: 26px; color: #fdf6e4; }
+.cell { width: 117.9px; height: 123.3px; align-items: center; justify-content: center; }
+.cell:hover { scale: 1.08 1.08; }
+.cell--empty:hover { scale: 1 1; }
+.cell__empty { position: absolute; left: 0; top: 0; right: 0; bottom: 0; background-image: url("Art/cell_empty.png"); display: none; }
+.cell--empty > .cell__empty { display: flex; }
+.cell > .cell__number { font-size: 68px; padding-top: 8px; -unity-text-align: middle-center; -unity-font-definition: url("Fonts/Grandstander-ExtraBold.ttf"); transition-property: opacity; transition-duration: 0.3s; }
+.cell__stone { position: absolute; left: 9px; top: 9px; width: 100px; height: 105px; align-items: center; justify-content: center; opacity: 0; scale: 1.8 1.8; transition-property: scale, opacity; transition-duration: 0.2s, 0.06s; transition-timing-function: ease-out-bounce, linear; }
+.cell__stone > .cell__stone-number { font-size: 47px; padding-top: 3px; margin-bottom: 3px; color: #a5281f; -unity-text-align: middle-center; -unity-font-definition: url("Fonts/Grandstander-ExtraBold.ttf"); }
+.cell--marked > .cell__stone { opacity: 1; scale: 1 1; }
+/* Dökülen çayın altı */
+.cell--soaked { filter: blur(13px); }
+.cell--wrong { translate: 8px 0; }
+.cell--wrong > .cell__number { color: #d6463c; }
+.ticket--picking .cell__number { color: #2c6fa3; }
+.ticket--picking .cell--marked { opacity: 0.5; }
+.ticket--locked .ticket__grid { opacity: 0.4; }
+.ticket--fog .cell__number, .ticket--fog .cell__stone-number { opacity: 0.08; }
+.fallen-tag { position: absolute; left: 600px; top: 948px; width: 330px; height: 66px; rotate: -1.5deg; align-items: center; justify-content: center; }
+.fallen-tag > .hint__text { font-size: 27px; padding-top: 3px; -unity-text-align: middle-center; -unity-font-definition: url("Fonts/Grandstander-Black.ttf"); }
+.lock-tag { position: absolute; left: 430px; top: 200px; width: 300px; height: 108px; rotate: -3deg; align-items: center; justify-content: center; }
+.lock-tag > .lock-tag__text { font-size: 44px; padding-top: 6px; color: #fff6e2; -unity-font-definition: url("Fonts/Grandstander-Black.ttf"); }
+.scattered { position: absolute; width: 100px; height: 105px; transition-property: translate, opacity; transition-duration: 0.45s; transition-timing-function: ease-out-back; }
+.scattered--hidden { opacity: 0; translate: 0 -160px; transition-duration: 0.15s; }
+
+/* ================= SÜRE: ayrı bir kağıt şerit yanar ================= */
+.fuse { position: absolute; left: 680px; top: 396px; width: 640px; height: 26px; rotate: 0.4deg; }
+.fuse-strip { position: absolute; left: -24px; top: -24px; right: -24px; height: 74px; overflow: hidden; }
+.fuse-strip__paper { position: absolute; right: 0; top: 0; width: 688px; height: 74px; background-image: url("Art/fuse_strip.png"); -unity-background-scale-mode: stretch-to-fill; }
+.fuse-mark { position: absolute; top: -54px; width: 68px; height: 68px; align-items: center; justify-content: center; scale: 0.68 0.68; }
+.fuse-mark--0 { left: -20px; rotate: -4deg; }
+.fuse-mark--1 { left: 286px; rotate: 3deg; }
+.fuse-mark--2 { left: 592px; rotate: -2deg; }
+.fuse-mark > .fuse-mark__text { font-size: 32px; padding-top: 4px; -unity-text-align: middle-center; -unity-font-definition: url("Fonts/Grandstander-ExtraBold.ttf"); }
+.fuse-mark__fresh { background-image: url("Art/time_cell.png"); }
+.fuse-mark__burnt { background-image: url("Art/time_cell_burnt.png"); opacity: 0; transition-property: opacity; transition-duration: 0.5s; }
+.fuse-mark--burnt > .fuse-mark__burnt { opacity: 1; }
+.flame { position: absolute; left: 0; top: -73px; width: 64px; height: 98px; margin-left: -32px; scale: 0.8 0.8; transform-origin: 50% 95%; }
+.flame--out { opacity: 0; }
+.flame--0 > .flame__art { background-image: url("Art/flame_0.png"); }
+.flame--1 > .flame__art { background-image: url("Art/flame_1.png"); }
+.flame--2 > .flame__art { background-image: url("Art/flame_2.png"); }
+
+/* ================= BAĞIRMALAR ve ÖZEL KARTLAR (sağ kenar) ================= */
+.sign { position: absolute; }
+.sign--cinko { left: 1614px; top: 408px; width: 270px; height: 177px; rotate: -3.5deg; }
+.sign--tombala { left: 1612px; top: 606px; width: 276px; height: 195px; rotate: 2.6deg; }
+.sign--spent { opacity: 0.4; }
+.sign--cinko:hover > .art { rotate: -6deg; scale: 1.06 1.06; }
+.sign--tombala:hover > .art { rotate: 5deg; scale: 1.05 1.05; }
+.power-card { position: absolute; top: 822px; width: 170px; height: 196px; scale: 0.82 0.82; }
+.power-card--0 { left: 1592px; rotate: 1.5deg; }
+.power-card--1 { left: 1740px; rotate: -1.8deg; }
+.power-card:hover > .art { translate: 0 -10px; }
+.power-card--selected > .art, .power-card--selected:hover > .art { translate: 0 -34px; rotate: 4deg; }
+.card--eraser > .power-card__face { background-image: url("Art/card_eraser.png"); }
+.card--fog > .power-card__face { background-image: url("Art/card_fog.png"); }
+.card--shield > .power-card__face { background-image: url("Art/card_shield.png"); }
+.card--sleight > .power-card__face { background-image: url("Art/card_sleight.png"); }
+.card--joker > .power-card__face { background-image: url("Art/card_joker.png"); }
+
+/* ================= KÖŞE ================= */
+.note--corner { position: absolute; left: 1716px; top: 30px; width: 168px; height: 62px; rotate: 1.5deg; }
+.note--corner > .note__text { font-size: 26px; }
+.settings--game { height: 300px; }
+.settings__buttons { flex-direction: row; justify-content: center; margin-top: 34px; }
+.note--setting { width: 220px; height: 78px; margin: 0 12px; }
+.note--setting > .note__text { font-size: 30px; }
+
+/* ================= RAKİBİN KARTI (büyük) ================= */
+.overlay--preview { background-color: rgba(12, 20, 20, 0.62); }
+.preview { width: 1160px; height: 492px; scale: 1.32 1.32; rotate: -1deg; margin-top: 60px; transition-property: translate, rotate, opacity; transition-duration: 0.28s, 0.28s, 0.12s; transition-timing-function: ease-out-back; }
+.preview--away { translate: -900px -160px; rotate: -14deg; opacity: 0; }
+.preview > .preview__name { position: absolute; left: 56px; top: 27px; font-size: 32px; color: #fdf6e4; -unity-font-definition: url("Fonts/Grandstander-Black.ttf"); }
+.preview .cell:hover { scale: 1 1; }
+.ticket-color--0 > .ticket__frame { background-image: url("Art/ticket_frame_0.png"); }
+.ticket-color--1 > .ticket__frame { background-image: url("Art/ticket_frame_1.png"); }
+.ticket-color--2 > .ticket__frame { background-image: url("Art/ticket_frame_2.png"); }
+.ticket-color--3 > .ticket__frame { background-image: url("Art/ticket_frame_3.png"); }
+.ticket-color--4 > .ticket__frame { background-image: url("Art/ticket_frame_4.png"); }
+.ticket-color--5 > .ticket__frame { background-image: url("Art/ticket_frame_5.png"); }
+.ticket-color--6 > .ticket__frame { background-image: url("Art/ticket_frame_6.png"); }
+.ticket-color--7 > .ticket__frame { background-image: url("Art/ticket_frame_7.png"); }
+
+/* ================= OLAYLAR ================= */
+.cat { position: absolute; width: 430px; height: 250px; transition-property: translate, opacity, rotate; transition-duration: 0.6s, 0.6s, 0.2s; transition-timing-function: ease-in-out-back, ease-in, ease-out; }
+.cat--away { translate: 1500px 260px; opacity: 0; }
+.cat--uneasy { rotate: 5deg; }
+.cat--purring { rotate: -3deg; }
+.cat__angry { display: none; }
+.cat--angry > .cat__angry { display: flex; }
+.cat--angry > .cat__calm { display: none; }
+.hearts { position: absolute; left: 110px; top: -54px; flex-direction: row; }
+.heart { width: 52px; height: 48px; margin-right: 8px; opacity: 0.45; scale: 0.8 0.8; background-image: url("Art/heart.png"); -unity-background-scale-mode: scale-to-fit; transition-property: opacity, scale; transition-duration: 0.15s, 0.3s; transition-timing-function: linear, ease-out-back; }
+.heart--on { opacity: 1; scale: 1 1; }
+.cat--angry > .hearts { display: none; }
+
+/* Ne yapılacağını gösteren el: HandHintView iki nokta arasında götürür */
+.hint { position: absolute; left: 0; top: 0; right: 0; bottom: 0; transition-property: opacity; transition-duration: 0.2s; }
+.hint--hidden { opacity: 0; }
+.hint__paper { position: absolute; width: 330px; height: 66px; align-items: center; justify-content: center; rotate: -1.5deg; }
+.hint__paper > .hint__text { font-size: 27px; padding-top: 3px; -unity-text-align: middle-center; -unity-font-definition: url("Fonts/Grandstander-Black.ttf"); }
+.hint__hand { position: absolute; width: 92px; height: 104px; background-image: url("Art/hand.png"); -unity-background-scale-mode: scale-to-fit; transition-property: translate; transition-duration: 0.75s; transition-timing-function: ease-in-out; }
+.hint--cat > .hint__paper { left: 50px; top: 222px; }
+.hint--cat > .hint__hand { left: 90px; top: 74px; }
+.hint--cat > .hint__hand--moved { translate: 170px 10px; }
+.hint--tea > .hint__paper { left: -40px; top: -62px; }
+.hint--tea > .hint__hand { left: 92px; top: 110px; }
+.hint--tea > .hint__hand--moved { translate: 0 150px; }
+.tea--wobble { rotate: 7deg; }
+.tea { position: absolute; width: 250px; height: 268px; }
+.tea--gone { opacity: 0; scale: 0.8 0.8; transition-property: opacity, scale; transition-duration: 0.3s; }
+.tea-spill { position: absolute; width: 460px; height: 330px; opacity: 0; transition-property: opacity; transition-duration: 0.35s; }
+.tea-spill--visible { opacity: 0.72; }
+.darkness { position: absolute; width: 5760px; height: 3240px; background-image: url("Art/darkness.png"); -unity-background-scale-mode: stretch-to-fill; opacity: 0; transition-property: opacity; transition-duration: 0.25s; }
+.darkness--on { opacity: 1; }
+.confetti { position: absolute; left: 0; top: -1200px; width: 1920px; height: 1080px; background-image: url("Art/confetti.png"); -unity-background-scale-mode: stretch-to-fill; opacity: 0; }
+.confetti--falling { opacity: 1; translate: 0 2500px; transition-property: translate; transition-duration: 5s; transition-timing-function: linear; }
+.overlay > .midnight__number { font-size: 420px; color: #f3bf3f; -unity-font-definition: url("Fonts/Grandstander-Black.ttf"); }
+
+/* ================= DAMGA YAZISI ================= */
+.banner { position: absolute; left: 500px; width: 1000px; top: 924px; height: 150px; align-items: center; justify-content: center; opacity: 0; scale: 1.8 1.8; rotate: -3deg; transition-property: scale, opacity; transition-duration: 0.22s, 0.12s; transition-timing-function: ease-in-cubic, linear; }
+.banner--in { opacity: 1; scale: 1 1; }
+.banner > .art { display: none; }
+.banner--good > .banner__good, .banner--bad > .banner__bad, .banner--attack > .banner__attack { display: flex; }
+.banner > .banner__text { font-size: 46px; padding-top: 6px; -unity-text-align: middle-center; -unity-font-definition: url("Fonts/Grandstander-Black.ttf"); }
+.banner--bad > .banner__text, .banner--attack > .banner__text { color: #fff6e2; }
+
+/* ================= ÜST KATMANLAR ================= */
+.overlay { position: absolute; left: -400px; top: -400px; right: -400px; bottom: -400px; align-items: center; justify-content: center; background-color: rgba(12, 20, 20, 0.74); }
+.choice-row { flex-direction: row; justify-content: center; align-items: center; }
+.stone--choice { position: relative; width: 300px; height: 309px; margin: 0 46px; }
+.stone--choice > .stone__number { font-size: 138px; }
+.stone--choice:hover > .art, .stone--choice:hover > .stone__number { scale: 1.06 1.06; rotate: -5deg; }
+.result { width: 900px; height: 640px; margin-bottom: 34px; }
+.overlay > .result__next { height: 50px; margin-top: -20px; margin-bottom: 14px; font-size: 32px; color: #f3e3bd; -unity-text-align: middle-center; }
+.result > .result__title { position: absolute; left: 62px; right: 40px; top: 30px; font-size: 44px; overflow: hidden; text-overflow: ellipsis; color: #c8372f; -unity-font-definition: url("Fonts/Grandstander-Black.ttf"); }
+.result > .result__subtitle { position: absolute; left: 62px; right: 40px; top: 80px; font-size: 25px; color: #6b5d48; overflow: hidden; text-overflow: ellipsis; }
+.result__row > .result__gain { position: absolute; right: 40px; width: 56px; top: 16px; font-size: 25px; color: #8f8571; -unity-text-align: upper-right; }
+.result__row { position: absolute; left: 0; right: 0; height: 60px; }
+.result__row > .result__name { position: absolute; left: 58px; width: 400px; top: 11px; font-size: 32px; overflow: hidden; text-overflow: ellipsis; }
+.result__row > .icons { position: absolute; left: 470px; top: 14px; }
+.result__row > .result__marked { position: absolute; left: 540px; width: 120px; top: 14px; font-size: 27px; -unity-text-align: upper-right; }
+.result__row > .result__score { position: absolute; right: 98px; width: 150px; top: 11px; font-size: 32px; -unity-text-align: upper-right; }
+.result__row--me > .result__name { top: 15px; }
+.result__row--me > .result__score { top: 15px; }
+.result__row--me > .result__name, .result__row--me > .result__score { color: #2c6fa3; -unity-font-definition: url("Fonts/Grandstander-Black.ttf"); }
+.note--result { width: 400px; height: 96px; margin: 0 16px; }
+.note--result > .note__text { font-size: 38px; -unity-font-definition: url("Fonts/Grandstander-Black.ttf"); }
+.note--result-small { width: 210px; }
+
+/* Taş seçerken kart açıkta kalsın */
+#DrawChoiceOverlay { justify-content: flex-start; padding-top: 446px; background-color: rgba(10, 26, 25, 0.6); }
+/* İki sütun yan yana: ortak gölge aradaki boşluğu karartıyordu */
+.seats > .strip-shadow { display: none; }
+
+/* ================= KAĞIT SEÇME ================= */
+.ticket-table { position: absolute; left: -400px; top: -400px; right: -400px; bottom: -400px; align-items: center; justify-content: center; background-color: #1d4b46; background-image: url("Art/table.png"); -unity-background-scale-mode: scale-and-crop; }
+.ticket-table__head { height: 150px; margin-bottom: 26px; flex-direction: row; align-items: center; justify-content: center; }
+.ticket-table__head > .ticket-table__title { font-size: 64px; margin-right: 34px; color: #f4ecd6; -unity-font-definition: url("Fonts/Grandstander-Black.ttf"); }
+.ticket-table__time { width: 130px; height: 134px; align-items: center; justify-content: center; }
+.ticket-table__time > .stone__number { font-size: 56px; padding-top: 6px; color: #a5281f; -unity-text-align: middle-center; -unity-font-definition: url("Fonts/Grandstander-ExtraBold.ttf"); }
+.ticket-table__papers { width: 1860px; flex-direction: row; flex-wrap: wrap; justify-content: center; }
+.table-ticket { width: 437px; height: 190px; margin: 34px 14px; padding: 0; flex-shrink: 0; transition-property: translate, rotate, scale, opacity; transition-duration: 0.35s, 0.35s, 0.14s, 0.2s; transition-timing-function: ease-out-back; }
+/* Soldaki küçük kartın aynısı, büyütülmüş hali */
+.table-ticket__paper { position: absolute; left: 50px; top: 22px; margin: 0; scale: 1.3 1.3; }
+.table-ticket--tilt0 { rotate: -3deg; }
+.table-ticket--tilt1 { rotate: 2deg; translate: 0 16px; }
+.table-ticket--tilt2 { rotate: -1.4deg; translate: 0 -8px; }
+.table-ticket--tilt3 { rotate: 3.2deg; translate: 0 8px; }
+.table-ticket--free:hover > .table-ticket__paper { scale: 1.41 1.41; }
+.table-ticket--mine > .table-ticket__paper { scale: 1.43 1.43; }
+.table-ticket--taken { opacity: 0.5; }
+.table-ticket--away { translate: 0 900px; rotate: 20deg; opacity: 0; }
+
+/* ================= YÜKLEME EKRANI: kurallar ve özel kartlar ================= */
+.rules { position: absolute; left: -400px; top: -400px; right: -400px; bottom: -400px; align-items: center; justify-content: center; background-color: #1d4b46; background-image: url("Art/table_blur.png"); -unity-background-scale-mode: scale-and-crop; }
+.rules__sheet { width: 1816px; flex-direction: row; flex-wrap: wrap; justify-content: center; flex-shrink: 0; }
+.rules--classic > .rules__sheet { width: 1212px; }
+.rule { width: 580px; height: 404px; margin: 12px; flex-shrink: 0; transition-property: translate, rotate, opacity; transition-duration: 0.35s, 0.35s, 0.1s; transition-timing-function: ease-out-back; }
+.rule--0, .rule--4 { rotate: -0.8deg; }
+.rule--2, .rule--3 { rotate: 0.7deg; }
+.rule--away { translate: 0 700px; rotate: 12deg; opacity: 0; }
+.rule > .rule__title { position: absolute; left: 30px; top: 240px; font-size: 36px; -unity-font-definition: url("Fonts/Grandstander-Black.ttf"); }
+.rule > .rule__text { position: absolute; left: 30px; right: 26px; top: 286px; font-size: 24px; white-space: normal; }
+.rules__foot { height: 96px; margin-top: 14px; align-items: center; justify-content: center; flex-shrink: 0; }
+.rules__foot > .rules__prompt { font-size: 38px; color: #f3bf3f; -unity-text-align: middle-center; -unity-font-definition: url("Fonts/Grandstander-Black.ttf"); transition-property: opacity; transition-duration: 0.5s; }
+.rules__foot > .rules__prompt--dim { opacity: 0.35; }
+.loading { flex-direction: row; }
+.loading__stone { width: 58px; height: 61px; margin: 0 9px; opacity: 0.16; scale: 0.8 0.8; transition-property: opacity, scale; transition-duration: 0.12s, 0.3s; transition-timing-function: linear, ease-out-back; }
+.loading__stone > .art { left: -14px; top: -14px; right: -14px; bottom: -14px; }
+.loading__stone--in { opacity: 1; scale: 1 1; }
+.rules__sheet > .rules__heading { width: 1800px; margin-bottom: 14px; font-size: 54px; color: #f4ecd6; -unity-text-align: middle-center; -unity-font-definition: url("Fonts/Grandstander-Black.ttf"); }
+.rule--card { height: 268px; margin: 16px 12px; }
+.rule--card > .card-info { position: absolute; left: 34px; top: 36px; width: 170px; height: 196px; rotate: -3deg; }
+.rule--card > .rule__title { left: 234px; top: 42px; }
+.rule--card > .rule__text { left: 234px; right: 30px; top: 92px; font-size: 26px; }
+.art-rule-card { background-image: url("Art/rule_card.png"); }
